@@ -1,35 +1,43 @@
 #include <valarray>
 #include "GausJordan.h"
 
-std::valarray<std::valarray<double>> GausJordan(std::valarray<std::valarray<double>> &ms){
-    std::valarray<std::valarray<double>> sm = ms;
-    for(int i = 0; i < ms.size(); i++){
+std::valarray<double> GausJordan(std::valarray<double> &ms, int N, int M){
+    std::valarray<double> sm = ms;
+    for(int i = 0; i < M; i++){
         int max_indx = i;
-        for(int j = i+1; j < ms.size(); j++) if(abs(sm[max_indx][i]) < abs(sm[j][i])) max_indx = j;
+        for(int j = i+1; j < M; j++) if(abs(sm[(max_indx * N) + i]) < abs(sm[(j * N) + i])) max_indx = j;
 
         std::valarray<double> tmp;
-        tmp = sm[max_indx];
-        sm[max_indx] = sm[i];
-        sm[i] = tmp;
+        tmp.resize(N);
+        for(int j = 0; j < N; j++) tmp[j] = sm[(max_indx * N) + j];
+        for(int j = 0; j < N; j++) sm[(max_indx * N) + j] = sm[(i * N) + j];
+        for(int j = 0; j < N; j++) sm[(i * N) + j] = tmp[j];
     }
 
-    for(int i = 0; i < sm.size(); i++){
-        double sm_d_el = sm[i][i];
-        sm[i] /= sm_d_el;
-        for(int j = i+1; j < sm.size(); j++) sm[j] -= sm[i] * sm[j][i];
+    for(int i = 0; i < M; i++){
+        std::slice ls(i * N, N, 1);
+        double sm_d_el = sm[i * (N+1)];
+        for (int k = 0; k < N; ++k) {
+            sm[i * N + k] /= sm_d_el;
+        }
+
+        for(int j = i+1; j < M; j++) {
+            std::valarray<double> mm = sm[ls];
+            std::slice sl(j * N, N, 1);
+            sm[sl] -= mm * sm[(j * N) + i];
+        }
     }
 
-    std::valarray<std::valarray<double>> X_ms;
-    X_ms.resize(ms[0].size() - ms.size());
-    for(int i = 0; i < ms[0].size() - ms.size(); i++) X_ms[i].resize(ms.size());
+    std::valarray<double> X_ms;
+    X_ms.resize((N - M) * M);
 
-    for(int i = ms.size()-1; i >= 0; i--){
-        for(int x = 0; x < X_ms.size(); x++){
-            X_ms[x][i] = sm[i][sm.size() + x];
-            for(int j = 0; j < sm.size(); j++){
-                if(j != i) X_ms[x][i] -= sm[i][j] * X_ms[x][j];
+    for(int i = M-1; i >= 0; i--){
+        for(int x = 0; x < N - M; x++){
+            X_ms[(x * M) + i] = sm[(i * N) + M + x];
+            for(int j = 0; j < M; j++){
+                if(j != i) X_ms[(x * M) + i] -= sm[(i * N) + j] * X_ms[(x * M) + j];
             }
-            X_ms[x][i] /= sm[i][i];
+            X_ms[(x * M) + i] /= sm[i * (N+1)];
         }
     }
 

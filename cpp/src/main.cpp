@@ -3,7 +3,7 @@
 #include <valarray>
 #include <string>
 
-// #include "GausJordan.h"
+#include "GausJordan.h"
 #include "Cramer.h"
 // #include "Iteration.h"
 
@@ -65,27 +65,18 @@ int main(int argc, char** argv){
 
     file_read("../data_for_test/equ1.txt", full_ms, N, M);
 
-    for(int i = 0; i < M; i++){
-        for(int j = 0; j < N; j++) std::cout << full_ms[(i * N) + j] << "  ";
-        std::cout << std::endl;
-    }
-    std::cout << std::endl;
-
-    // std::valarray<double> smth = rawco(full_ms, N, M);
-    // std::cout << Det(smth, M) << std::endl;
-
     std::cout << "Cramer method result:\n";
     std::valarray<double> X_C = Cramer(full_ms, N, M);
     for(int i = 0; i < X_C.size(); i++) std::cout << X_C[i] << "  ";
     std::cout << std::endl << std::endl;
 
-    // std::cout << "GausJordan method result:\n";
-    // std::valarray<std::valarray<double>> X_GJ = GausJordan(full_ms);
-    // for(int y = 0; y < X_GJ.size(); y++){
-    //     for(int x = 0; x < X_GJ[0].size(); x++) std::cout << X_GJ[y][x] << "  ";
-    //     std::cout << std::endl;
-    // }
-    // std::cout << std::endl;
+    std::cout << "GausJordan method result:\n";
+    std::valarray<double> X_GJ = GausJordan(full_ms, N, M);
+    for(int y = 0; y < X_GJ.size() / M; y++){
+        for(int x = 0; x < M; x++) std::cout << X_GJ[(y * M) + x] << "  ";
+        std::cout << std::endl;
+    }
+    std::cout << std::endl;
 
     // std::cout << "Iteration method result:\n";
     // std::valarray<double> X_I = Iteration(full_ms);

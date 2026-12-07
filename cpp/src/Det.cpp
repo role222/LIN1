@@ -1,24 +1,22 @@
 #include <valarray>
 #include "Det.h"
 
-double Det(std::valarray<std::valarray<double>> &ms){
-    if(ms.size() == 2) return ((ms[0][0] * ms[1][1]) - (ms[0][1] * ms[1][0]));
-    else if(ms.size() == 1) return ms[0][0];
-    std::valarray<std::valarray<double>> sm;
-    sm.resize(ms.size() - 1);
-    for(int i = 0; i < ms.size() - 1; i++) sm[i].resize(ms.size() - 1);
+double Det(std::valarray<double> &ms, int M){
+    if(M == 2) return ((ms[0] * ms[M + 1]) - (ms[1] * ms[M]));
+    else if(M == 1) return ms[0];
+    std::valarray<double> sm;
+    sm.resize((M - 1) * (M - 1));
     double det = 0;
 
-    for(int i = 0; i < ms.size(); i++){
+    for(int i = 0; i < M; i++){
 
-        for(int x = 1; x < ms.size(); x++){
-            for(int y = 0; y < ms.size() - 1; y++){
-                if(y >= i) sm[x - 1][y] = ms[x][y+1];
-                else sm[x-1][y] = ms[x][y];
+        for(int x = 1; x < M; x++){
+            for(int y = 0; y < M - 1; y++){
+                if(y >= i) sm[((x - 1) * (M - 1)) + y] = ms[(x * M) + y+1];
+                else sm[((x - 1) * (M - 1)) + y] = ms[(x * M) + y];
             }
         }
-
-        double otv = (i%2 == 1 ? (-1) : 1) * Det(sm) * ms[0][i];
+        double otv = (i%2 == 1 ? (-1) : 1) * Det(sm, M - 1) * ms[i];
         det += otv;
 
     }

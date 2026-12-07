@@ -2,7 +2,7 @@
 #include <fstream>
 #include "read.h"
 
-bool file_read(const char* path, std::valarray<double> &read_ms, int &M){
+bool file_read(const char* path, std::valarray<double> &read_ms, int &N, int &M){
     std::ifstream file(path);
     if(!file.is_open()) return false;
 
@@ -11,7 +11,7 @@ bool file_read(const char* path, std::valarray<double> &read_ms, int &M){
     std::getline(file, str);
     M = 1;
     for(int i = 0; i < str.size(); i++) if(str[i] == ',') M++;
-    int N = 1;
+    N = 1;
     while(std::getline(file, str)) N++;
     read_ms.resize(M * N);
 

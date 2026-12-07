@@ -2,6 +2,6 @@
 #define CRAMER_H
 
 #include <valarray>
-std::valarray<double> Cramer(std::valarray<std::valarray<double>> &ms);
+std::valarray<double> Cramer(std::valarray<double> &ms, int N, int M);
 
 #endif //CRAMER_H

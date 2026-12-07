@@ -1,35 +1,36 @@
 #include <valarray>
+#include "Raw_co.h"
 #include "Cramer.h"
 #include "Det.h"
 
-std::valarray<std::valarray<double>> rebuild_ms(std::valarray<std::valarray<double>> &ms, int i){
-    std::valarray<std::valarray<double>> sm;
+std::valarray<double> rebuild_ms(std::valarray<double> &ms, int i, int N, int M){
 
-    sm.resize(ms.size());
-    for(int i = 0; i < ms.size(); i++) sm[i].resize(ms.size());
+    std::valarray<double> sm;
 
-    for(int x = 0; x < ms.size(); x++)
-        for(int y = 0; y < ms.size(); y++)
-            if(y != i) sm[x][y] = ms[x][y];
-            else sm[x][i] = ms[x][ms.size()];
+    sm.resize(M * M);
+
+    for(int x = 0; x < M; x++)
+        for(int y = 0; y < M; y++)
+            if(y != i) sm[(x * M) + y] = ms[(x * N) + y];
+            else sm[(x * M) + i] = ms[(x * N) + M];
     
     return sm;
 }
 
-std::valarray<double> Cramer(std::valarray<std::valarray<double>> &ms){
-    double Te = Det(ms);
+std::valarray<double> Cramer(std::valarray<double> &ms, int N, int M){
+    std::valarray<double> sm;
+    sm.resize(M * M);
 
-    std::valarray<std::valarray<double>> sm;
+    std::valarray<double> mm = rawco(ms, N, M);
 
-    sm.resize(ms.size());
-    for(int i = 0; i < ms.size(); i++) sm[i].resize(ms.size());
+    double Te = Det(mm, M);
 
     std::valarray<double> X_ms;
-    X_ms.resize(ms.size());
-
-    for(int i = 0; i < ms.size(); i++){
-        sm = rebuild_ms(ms, i);
-        X_ms[i] = Det(sm);
+    X_ms.resize(M);
+    
+    for(int i = 0; i < M; i++){
+        sm = rebuild_ms(ms, i, N, M);
+        X_ms[i] = Det(sm, M);
     }
     X_ms /= Te;
 

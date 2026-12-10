@@ -1,7 +1,7 @@
 #include <valarray>
 #include "Det.h"
 
-double Det(std::valarray<double> &ms, int M){
+double Det(const std::valarray<double> &ms, int M){
     if(M == 2) return ((ms[0] * ms[M + 1]) - (ms[1] * ms[M]));
     else if(M == 1) return ms[0];
     std::valarray<double> sm;

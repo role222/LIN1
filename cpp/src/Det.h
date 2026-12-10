@@ -2,6 +2,6 @@
 #define DET_H
 
 #include <valarray>
-double Det(std::valarray<double> &ms, int M);
+double Det(const std::valarray<double> &ms, int M);
 
 #endif //DET_H

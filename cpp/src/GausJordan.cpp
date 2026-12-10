@@ -1,17 +1,18 @@
 #include <valarray>
 #include "GausJordan.h"
 
-std::valarray<double> GausJordan(std::valarray<double> &ms, int N, int M){
+std::valarray<double> GausJordan(const std::valarray<double> &ms, int N, int M){
     std::valarray<double> sm = ms;
     for(int i = 0; i < M; i++){
         int max_indx = i;
         for(int j = i+1; j < M; j++) if(abs(sm[(max_indx * N) + i]) < abs(sm[(j * N) + i])) max_indx = j;
 
-        std::valarray<double> tmp;
-        tmp.resize(N);
-        for(int j = 0; j < N; j++) tmp[j] = sm[(max_indx * N) + j];
-        for(int j = 0; j < N; j++) sm[(max_indx * N) + j] = sm[(i * N) + j];
-        for(int j = 0; j < N; j++) sm[(i * N) + j] = tmp[j];
+        std::slice sl_i(i * N, N, 1);
+        std::slice sl_max(max_indx * N, N, 1);
+
+        std::valarray<double> tmp = sm[sl_max];
+        sm[sl_max] = sm[sl_i];
+        sm[sl_i] = tmp;
     }
 
     for(int i = 0; i < M; i++){

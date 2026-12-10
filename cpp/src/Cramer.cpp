@@ -3,7 +3,7 @@
 #include "Cramer.h"
 #include "Det.h"
 
-std::valarray<double> rebuild_ms(std::valarray<double> &ms, int i, int N, int M){
+std::valarray<double> rebuild_ms(const std::valarray<double> &ms, int i, int N, int M){
 
     std::valarray<double> sm;
 
@@ -17,7 +17,7 @@ std::valarray<double> rebuild_ms(std::valarray<double> &ms, int i, int N, int M)
     return sm;
 }
 
-std::valarray<double> Cramer(std::valarray<double> &ms, int N, int M){
+std::valarray<double> Cramer(const std::valarray<double> &ms, int N, int M){
     std::valarray<double> sm;
     sm.resize(M * M);
 

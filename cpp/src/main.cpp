@@ -5,7 +5,7 @@
 
 #include "GausJordan.h"
 #include "Cramer.h"
-// #include "Iteration.h"
+#include "Iteration.h"
 
 #include "Det.h"
 #include "Raw_co.h"
@@ -65,10 +65,10 @@ int main(int argc, char** argv){
 
     file_read("../data_for_test/equ1.txt", full_ms, N, M);
 
-    std::cout << "Cramer method result:\n";
-    std::valarray<double> X_C = Cramer(full_ms, N, M);
-    for(int i = 0; i < X_C.size(); i++) std::cout << X_C[i] << "  ";
-    std::cout << std::endl << std::endl;
+    // std::cout << "Cramer method result:\n";
+    // std::valarray<double> X_C = Cramer(full_ms, N, M);
+    // for(int i = 0; i < X_C.size(); i++) std::cout << X_C[i] << "  ";
+    // std::cout << std::endl << std::endl;
 
     std::cout << "GausJordan method result:\n";
     std::valarray<double> X_GJ = GausJordan(full_ms, N, M);
@@ -78,10 +78,10 @@ int main(int argc, char** argv){
     }
     std::cout << std::endl;
 
-    // std::cout << "Iteration method result:\n";
-    // std::valarray<double> X_I = Iteration(full_ms);
-    // for(int i = 0; i < X_I.size(); i++) std::cout << X_I[i] << "  ";
-    // std::cout << std::endl << std::endl;
+    std::cout << "Iteration method result:\n";
+    std::valarray<double> X_I = Iteration(full_ms, N, M);
+    for(int i = 0; i < X_I.size(); i++) std::cout << X_I[i] << "  ";
+    std::cout << std::endl << std::endl;
 
 
     return 0;
